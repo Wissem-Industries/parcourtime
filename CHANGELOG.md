@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The image is built once, on `main`, after the checks; the release tag publishes that same image without installing, testing or building again.
+- `/health` answers with the running version, and a release is confirmed only once production runs it.
+
 ## [1.2.2] - 2026-11-18
 
 ### Added

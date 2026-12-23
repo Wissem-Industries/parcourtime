@@ -10,6 +10,7 @@ ParcourTime est un calendrier indépendant pour suivre les phases et échéances
 - L’image de partage `public/og.png` est générée par `bun run images:og` à partir de la campagne la plus récente ; la relancer à chaque mise à jour de `campaigns.json`. Pas de logo ni de visuel Parcoursup dessus.
 - L’interface vise une utilisation mobile, au clavier et en français. Préserver les liens partageables, le choix de campagne et la navigation chronologique.
 - Versions : SemVer, CHANGELOG tenu à chaque PR (section `Unreleased`), montée par `bun run release <x.y.z>`. Woodpecker valide push et PR ; le tag `vX.Y.Z` publie l’image GHCR et déclenche le webhook Dokploy.
+- L’image est construite une seule fois, sur `main`, sous `sha-<commit>`. Le tag ne recompile rien : `promote-image.mjs` donne à cette image la version et `latest`, puis la pipeline attend que `/health` annonce cette version. Ne taguer qu’une fois la pipeline de `main` terminée.
 
 ## Stack et commandes
 

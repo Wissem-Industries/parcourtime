@@ -2,7 +2,6 @@ when:
   - event: pull_request
   - event: push
     branch: main
-  - event: tag
 
 steps:
   - name: check
@@ -11,16 +10,42 @@ steps:
       - apk add --no-cache nodejs
       - bun install --frozen-lockfile
       - bun run check
+      - mkdir -p .ci-image-context
+      - cp -R .output .ci-image-context/.output
+      - bun .woodpecker/prepare-dockerfile.mjs .woodpecker/Dockerfile.runtime .ci-image-context/Dockerfile
 
+  # A pull request only builds the image when the image itself changes.
   - name: container-dry-run
     image: woodpeckerci/plugin-kaniko:2.3.4
     settings:
       dry-run: true
       repo: wissem-industries/parcourtime
-      dockerfile: Dockerfile
+      context: .ci-image-context
+      dockerfile: .ci-image-context/Dockerfile
       tags:
-        - ${CI_COMMIT_SHA}
+        - sha-${CI_COMMIT_SHA}
     depends_on:
       - check
     when:
-      - event: [push, pull_request]
+      - event: pull_request
+        path:
+          include: [".woodpecker/**", "docker/**", "Dockerfile"]
+
+  # The release tag renames this image: what is published is what was tested here.
+  - name: publish-commit-image
+    image: woodpeckerci/plugin-kaniko:2.3.4
+    settings:
+      registry: ghcr.io
+      repo: wissem-industries/parcourtime
+      username: WissemBad
+      password:
+        from_secret: github_packages_token
+      context: .ci-image-context
+      dockerfile: .ci-image-context/Dockerfile
+      tags:
+        - sha-${CI_COMMIT_SHA}
+    depends_on:
+      - check
+    when:
+      - event: push
+        branch: main
