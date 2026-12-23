@@ -3,11 +3,7 @@ import type { Campaign } from '~/types/parcoursup'
 
 defineProps<{
   campaigns: Campaign[]
-  modelValue: string
-}>()
-
-const emit = defineEmits<{
-  'update:modelValue': [value: string]
+  selected: string
 }>()
 </script>
 
@@ -21,16 +17,12 @@ const emit = defineEmits<{
         id="campaign-select"
         class="fr-select"
         name="campaign"
-        :value="modelValue"
-        @change="
-        emit('update:modelValue', ($event.target as HTMLSelectElement).value)
-      "
     >
       <option
           v-for="campaign in campaigns"
           :key="campaign.id"
           :value="campaign.id"
-          :selected="campaign.id === modelValue"
+          :selected="campaign.id === selected"
       >
         {{ campaign.label }}
       </option>

@@ -20,8 +20,6 @@ export default defineNuxtConfig({
     '@gouvfr/dsfr/dist/component/select/select.main.min.css',
     '~/assets/css/main.css',
   ],
-  modules: ['@nuxtjs/plausible'],
-
   components: [
     {
       path: '~/components',
@@ -33,6 +31,7 @@ export default defineNuxtConfig({
     strict: true,
     // Types are checked by `bun run typecheck` (Golar) before the build.
     typeCheck: false,
+    tsConfig: { include: ['../light/**/*'] },
   },
 
   app: {
@@ -52,13 +51,14 @@ export default defineNuxtConfig({
     },
   },
 
-  // Nuxt inlines its payload and bootstrap scripts, hence 'unsafe-inline' for scripts; DSFR and Vue also set inline styles.
   routeRules: {
+    // Served without Vue: modules/light.ts builds the small script of the page.
+    '/': { noScripts: true },
     '/**': {
       headers: {
         'content-security-policy': [
           "default-src 'self'",
-          "script-src 'self' 'unsafe-inline'",
+          "script-src 'self'",
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data:",
           "font-src 'self' data:",
@@ -94,6 +94,6 @@ export default defineNuxtConfig({
     },
   },
 
-  // Events go through /_w/api/event on this origin (a neutral path content blockers do not list), then to the self-hosted instance.
-  plausible: { apiHost: 'https://analytics.wissem.pro', proxy: true, proxyBaseEndpoint: '/_w' },
+  // Visits go through /_w/api/event on this origin (a neutral path content blockers do not list), then to the self-hosted instance.
+  runtimeConfig: { public: { plausible: { apiHost: 'https://analytics.wissem.pro' } } },
 })

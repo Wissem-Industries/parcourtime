@@ -38,6 +38,10 @@
   --parcourtime-muted: #666;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 *,
 *::before,
 *::after {

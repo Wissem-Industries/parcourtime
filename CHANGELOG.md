@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
+### Changed
+
+- The page is served without Vue. A 8 kB script (visit counter included) shows the chosen campaign and keeps the countdown, the statuses and the progress up to date; the page looks and behaves the same.
+- Only the DSFR rules that the page uses are served: 16 kB of compressed styles instead of 49 kB.
+- The Content Security Policy refuses every inline script.
+- The image is built once, on `main`, after the checks; the release tag publishes that same image without installing, testing or building again.
+- `/health` answers with the running version, and a release is confirmed only once production runs it.
+
 ## [1.2.2] - 2026-11-18
 
 ### Added

@@ -8,8 +8,11 @@ ParcourTime est un calendrier indépendant pour suivre les phases et échéances
 - Les campagnes sont versionnées dans `app/data/parcoursup/campaigns.json`. Suivre [`docs/update-campaign.md`](docs/update-campaign.md) pour les mises à jour annuelles.
 - Les dates d’une campagne future restent des estimations jusqu’à publication officielle; les signaler comme telles et ne pas les présenter comme certaines.
 - L’image de partage `public/og.png` est générée par `bun run images:og` à partir de la campagne la plus récente ; la relancer à chaque mise à jour de `campaigns.json`. Pas de logo ni de visuel Parcoursup dessus.
+- La page est servie sans Vue (règle `noScripts`) : Nuxt la rend à la compilation avec toutes les campagnes, puis `light/main.ts` affiche la campagne demandée et met à jour compte à rebours, états et progression. Ce qui dépend de l’heure se calcule dans `app/utils/view.ts`, commun aux deux. Un composant ne peut donc ni écouter un événement ni changer après le rendu.
+- `modules/dsfr.ts` ne garde que les règles DSFR dont les classes sont écrites dans `app/**/*.vue`. Une classe composée à l’exécution s’ajoute à sa liste.
 - L’interface vise une utilisation mobile, au clavier et en français. Préserver les liens partageables, le choix de campagne et la navigation chronologique.
 - Versions : SemVer, CHANGELOG tenu à chaque PR (section `Unreleased`), montée par `bun run release <x.y.z>`. Woodpecker valide push et PR ; le tag `vX.Y.Z` publie l’image GHCR et déclenche le webhook Dokploy.
+- L’image est construite une seule fois, sur `main`, sous `sha-<commit>`. Le tag ne recompile rien : `promote-image.mjs` donne à cette image la version et `latest`, puis la pipeline attend que `/health` annonce cette version. Ne taguer qu’une fois la pipeline de `main` terminée.
 
 ## Stack et commandes
 
