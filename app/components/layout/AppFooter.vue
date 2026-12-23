@@ -3,7 +3,8 @@ import type { Campaign } from '~/types/parcoursup'
 import { formatIsoDay } from '~/utils/calendar'
 
 defineProps<{
-  campaign: Campaign
+  campaigns: Campaign[]
+  selected: string
 }>()
 </script>
 
@@ -19,7 +20,13 @@ defineProps<{
             ParcourTime est un projet de Wissem’s Industries, indépendant et non officiel. Vérifiez le calendrier Parcoursup avant toute démarche.
           </p>
           <p class="fr-text--sm fr-mb-0">
-            Dernière mise à jour des données : {{ formatIsoDay(campaign.lastUpdated) }}.
+            Dernière mise à jour des données :
+            <span
+                v-for="campaign in campaigns"
+                :key="campaign.id"
+                :data-campaign="campaign.id"
+                :hidden="campaign.id !== selected"
+            >{{ formatIsoDay(campaign.lastUpdated) }}.</span>
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ParcoursupPhase, Source } from '~/types/parcoursup'
 import { formatPhaseRange, getPhaseStatus } from '~/utils/calendar'
+import { cardState } from '~/utils/view'
 
 const props = defineProps<{
   phase: ParcoursupPhase
@@ -9,16 +10,10 @@ const props = defineProps<{
 }>()
 
 const status = computed(() => getPhaseStatus(props.phase, props.now))
-
-const cardClass = computed(() => ({
-  'pt-phase-card--active': status.value === 'active',
-  'pt-phase-card--finished': status.value === 'finished',
-  'pt-phase-card--unconfirmed': status.value === 'date_unconfirmed',
-}))
 </script>
 
 <template>
-  <article class="fr-card pt-phase-card" :class="cardClass">
+  <article class="fr-card pt-phase-card" :class="cardState(phase, now)" :data-phase="phase.id">
     <div class="fr-card__body">
       <div class="fr-card__content">
         <div class="pt-phase-meta">
