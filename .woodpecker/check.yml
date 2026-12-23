@@ -7,7 +7,7 @@ steps:
   - name: check
     image: oven/bun:alpine
     commands:
-      - apk add --no-cache nodejs
+      - apk add --no-cache nodejs icu-data-full
       - bun install --frozen-lockfile
       - bun run check
       - mkdir -p .ci-image-context
