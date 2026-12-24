@@ -3,11 +3,7 @@ export type CampaignId = `${number}-${number}`
 export type DateCertainty = 'official' | 'to_confirm' | 'estimated' | 'past_official'
 
 export type PhaseStatus =
-  | 'upcoming'
-  | 'active'
-  | 'finished'
-  | 'date_unconfirmed'
-  | 'outside_calendar'
+  'upcoming' | 'active' | 'finished' | 'date_unconfirmed' | 'outside_calendar'
 
 export type Source = {
   id: string
