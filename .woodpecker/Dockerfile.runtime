@@ -22,4 +22,8 @@ LABEL org.opencontainers.image.title="ParcourTime" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version=$IMAGE_VERSION \
       org.opencontainers.image.revision=$IMAGE_REVISION
+# Swarm only sends visitors to a new version once it answers, and keeps the previous one if it
+# never does. A server silent for more than five minutes is restarted.
+HEALTHCHECK --interval=60s --timeout=20s --start-period=120s --retries=5 \
+    CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
 CMD ["bun", ".output/server/index.mjs"]

@@ -1,31 +1,31 @@
+/* The DSFR declares the same family with heavier files: modules/dsfr.ts leaves them out. */
 @font-face {
-  font-family: "Marianne-Bold";
-  src:
-    url("/fonts/Marianne-Bold.woff2") format("woff2"),
-    url("/fonts/Marianne-Bold.woff") format("woff");
-  font-display: swap;
-  font-weight: 700;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Marianne-Medium";
-  src:
-    url("/fonts/Marianne-Medium.woff2") format("woff2"),
-    url("/fonts/Marianne-Medium.woff") format("woff");
-  font-display: swap;
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Marianne-Regular";
-  src:
-    url("/fonts/Marianne-Regular.woff2") format("woff2"),
-    url("/fonts/Marianne-Regular.woff") format("woff");
+  font-family: Marianne;
+  src: url("/fonts/Marianne-Regular.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
-  font-style: normal;
+}
+
+@font-face {
+  font-family: Marianne;
+  src: url("/fonts/Marianne-Bold.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 700;
+}
+
+/* Shown until those files arrive: a local font at the width of Marianne, so that nothing moves. */
+@font-face {
+  font-family: "Marianne Fallback";
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 108%;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Marianne Fallback";
+  src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 101%;
+  font-weight: 700;
 }
 
 :root {
@@ -50,7 +50,7 @@
 
 body {
   min-width: 0;
-  font-family: "Marianne-Regular", "Marianne", sans-serif;
+  font-family: Marianne, "Marianne Fallback", arial, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -83,7 +83,7 @@ html {
   padding-block: 0.75rem;
   color: #fff;
   background: var(--background-flat-error, var(--parcourtime-danger));
-  font-family: "Marianne-Bold", "Marianne", sans-serif;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
@@ -129,7 +129,7 @@ html {
 .pt-countdown__value {
   display: block;
   color: var(--parcourtime-accent);
-  font-family: "Marianne-Bold", "Marianne", sans-serif;
+  font-weight: 700;
   font-size: clamp(1.75rem, 6vw, 2.5rem);
   line-height: 1;
   white-space: nowrap;
@@ -241,7 +241,7 @@ html {
 
 .pt-progress-card__header strong {
   color: var(--text-action-high-blue-france, var(--parcourtime-accent));
-  font-family: "Marianne-Bold", "Marianne", sans-serif;
+  font-weight: 700;
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1;
 }
@@ -279,7 +279,7 @@ html {
 
 .pt-footer-signature {
   color: var(--text-action-high-blue-france, var(--parcourtime-accent));
-  font-family: "Marianne-Bold", "Marianne", sans-serif;
+  font-weight: 700;
 }
 
 @media (min-width: 48em) {

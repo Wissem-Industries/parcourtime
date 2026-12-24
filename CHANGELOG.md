@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-24
+
+### Security
+
+- A request body over 64 KB is refused before it is read. The server used to keep any body in memory, up to 128 MB each.
+
+### Changed
+
+- The page loads two font files instead of three, 115 kB in all instead of 174 kB. The same font was served twice, by the site and by the DSFR.
+- The text no longer moves when the fonts arrive: the font shown before them has the same width.
+- A new version only receives visitors once it answers, and one that cannot start leaves the previous one in place: the image now carries a health check. A server silent for more than five minutes is restarted.
+- The page is opened in a real browser before a release, on a wide screen and on a small phone, at several dates.
+- Dependencies updated: Nuxt 4.7.1 and VueDsfr 9.4.
+
+### Fixed
+
+- Headings use the real bold of the font, not the regular one thickened by the browser.
+- The notice at the top of the page has its place in the outline that screen readers offer.
+
 ## [1.3.0] - 2026-12-23
 
 ### Changed

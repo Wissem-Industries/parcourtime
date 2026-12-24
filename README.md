@@ -18,6 +18,7 @@ Requires Bun 1.4.
 bun install
 bun run dev     # http://localhost:3000
 bun run check   # lint, unit tests, typecheck, build
+bun run test:e2e   # browser tests of the build
 ```
 
 ## Campaign data

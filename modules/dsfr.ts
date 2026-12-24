@@ -19,6 +19,14 @@ const usedClasses = async (dir: string) => {
 /** Keeps the DSFR rules whose classes the pages use: the whole sheets weigh ten times more. */
 const keepUsed = (used: Set<string>): Plugin => ({
   postcssPlugin: 'dsfr-used',
+  // The site has its own, lighter files of the same font (assets/css/main.css). Done first: Vite
+  // copies every file that a rule names.
+  Once(root) {
+    if (!root.source?.input.file?.includes('@gouvfr')) return
+    root.walkAtRules('font-face', (rule) => {
+      rule.remove()
+    })
+  },
   OnceExit(root) {
     root.walkRules((rule: Rule) => {
       const kept = rule.selectors.filter((selector) => {

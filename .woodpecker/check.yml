@@ -6,10 +6,13 @@ when:
 steps:
   - name: check
     image: oven/bun:alpine
+    environment:
+      CHROMIUM_PATH: /usr/bin/chromium-browser
     commands:
-      - apk add --no-cache nodejs icu-data-full
+      - apk add --no-cache nodejs icu-data-full chromium
       - bun install --frozen-lockfile
       - bun run check
+      - bun run test:e2e
       - mkdir -p .ci-image-context
       - cp -R .output .ci-image-context/.output
       - bun .woodpecker/prepare-dockerfile.mjs .woodpecker/Dockerfile.runtime .ci-image-context/Dockerfile
