@@ -12,7 +12,7 @@ ParcourTime is not affiliated with Parcoursup or the Ministry of Higher Educatio
 
 ## Development
 
-Requires Bun 1.4.
+Requires Bun 1.5.
 
 ```bash
 bun install
