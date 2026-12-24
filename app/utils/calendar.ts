@@ -7,15 +7,18 @@ import type {
   Source,
 } from '~/types/parcoursup'
 
+/** Time zone of every date and hour of the calendar. */
+export const PARIS = 'Europe/Paris'
+
 const dayFormatter = new Intl.DateTimeFormat('fr-FR', {
   dateStyle: 'long',
-  timeZone: 'Europe/Paris',
+  timeZone: PARIS,
 })
 
 const dateTimeFormatter = new Intl.DateTimeFormat('fr-FR', {
   dateStyle: 'long',
   timeStyle: 'short',
-  timeZone: 'Europe/Paris',
+  timeZone: PARIS,
 })
 
 // Parts only: the layout of a locale is not guaranteed with a reduced ICU (Alpine).
@@ -23,7 +26,7 @@ const parisDayFormatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
-  timeZone: 'Europe/Paris',
+  timeZone: PARIS,
 })
 
 const PRE_CAMPAIGN_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
@@ -50,8 +53,12 @@ export const getPhaseStatus = (phase: ParcoursupPhase, now: Date): PhaseStatus =
   return 'active'
 }
 
-export const getCurrentPhase = (campaign: Campaign, now: Date) =>
-  sortPhases(campaign.phases).find((phase) => getPhaseStatus(phase, now) === 'active') ?? null
+/** The phases open at that time: two of them in June and July, main and additional admission. */
+export const getCurrentPhases = (campaign: Campaign, now: Date) =>
+  sortPhases(campaign.phases).filter((phase) => getPhaseStatus(phase, now) === 'active')
+
+/** A date shown with its hour names the time zone (docs/update-campaign.md). */
+export const statesHour = (displayDate?: string) => Boolean(displayDate?.includes('heure de Paris'))
 
 export const hasUnconfirmedDates = (campaign: Campaign) =>
   campaign.phases.some(
@@ -144,9 +151,12 @@ export const getCampaignProgress = (campaign: Campaign, now: Date) => {
   return Math.min(100, Math.max(0, (elapsed / total) * 100))
 }
 
-export const formatDate = (date: Date) => dayFormatter.format(date)
+/** « 1er avril » : the browser writes « 1 avril ». */
+export const writeFirst = (text: string) => text.replace(/\b1 (?=\p{L})/u, '1er ')
 
-export const formatDateTime = (date: Date) => dateTimeFormatter.format(date)
+export const formatDate = (date: Date) => writeFirst(dayFormatter.format(date))
+
+export const formatDateTime = (date: Date) => writeFirst(dateTimeFormatter.format(date))
 
 /** Calendar day in Paris, as `YYYY-MM-DD`. */
 export const toParisDay = (date: Date) => {
