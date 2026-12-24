@@ -55,12 +55,12 @@ useHead({
 
 <template>
   <div class="pt-page">
-    <div class="pt-affiliation-banner" role="note">
+    <aside class="pt-affiliation-banner" aria-label="Avertissement">
       <div class="fr-container">
         Ce site n’est pas affilié à Parcoursup. Vérifiez toujours les
         informations importantes sur le site officiel.
       </div>
-    </div>
+    </aside>
 
     <AppHeader/>
 
