@@ -68,7 +68,7 @@
             "id": "dernier-jour-voeux",
             "title": "Dernier jour pour formuler les vœux",
             "date": "2026-03-12T23:59:59+01:00",
-            "displayDate": "12 mars 2026 à 23h59",
+            "displayDate": "12 mars 2026 à 23h59 (heure de Paris)",
             "certainty": "official",
             "sourceIds": ["calendrier-2026"],
             "importance": "primary"
@@ -82,7 +82,7 @@
         "shortDescription": "Compléter les éléments demandés par les formations et confirmer chaque vœu.",
         "start": "2026-03-13T00:00:00+01:00",
         "end": "2026-04-01T23:59:59+02:00",
-        "displayDate": "Jusqu’au 1er avril 2026 à 23h59",
+        "displayDate": "Jusqu’au 1er avril 2026 à 23h59 (heure de Paris)",
         "certainty": "official",
         "sourceIds": ["calendrier-2026"],
         "milestones": [
@@ -90,7 +90,7 @@
             "id": "confirmation-voeux",
             "title": "Dernier jour pour compléter le dossier et confirmer les vœux",
             "date": "2026-04-01T23:59:59+02:00",
-            "displayDate": "1er avril 2026 à 23h59",
+            "displayDate": "1er avril 2026 à 23h59 (heure de Paris)",
             "certainty": "official",
             "sourceIds": ["calendrier-2026"],
             "importance": "primary"
@@ -204,7 +204,7 @@
     "id": "2026-2027",
     "label": "Campagne 2026-2027",
     "timezone": "Europe/Paris",
-    "lastUpdated": "2026-11-09",
+    "lastUpdated": "2026-12-24",
     "sources": [
       {
         "id": "calendrier-2027",
@@ -217,6 +217,12 @@
         "title": "Calendrier Parcoursup 2027 (PDF)",
         "url": "https://www.parcoursup.gouv.fr/sites/default/files/database/documents/2026-10/calendrier-parcoursup-2027-805_1.pdf",
         "retrievedAt": "2026-11-09"
+      },
+      {
+        "id": "phase-complementaire-2027",
+        "title": "Participer à la phase complémentaire",
+        "url": "https://www.parcoursup.gouv.fr/faq/thematiques/fonctionnement-de-parcoursup/participer-la-phase-complementaire",
+        "retrievedAt": "2026-12-24"
       }
     ],
     "phases": [
@@ -266,7 +272,7 @@
             "id": "dernier-jour-voeux",
             "title": "Dernier jour pour formuler les vœux",
             "date": "2027-03-11T23:59:59+01:00",
-            "displayDate": "Jeudi 11 mars 2027 à 23h59",
+            "displayDate": "Jeudi 11 mars 2027 à 23h59 (heure de Paris)",
             "certainty": "official",
             "sourceIds": ["calendrier-2027"],
             "importance": "primary"
@@ -280,7 +286,7 @@
         "shortDescription": "Compléter les éléments demandés par les formations et confirmer chaque vœu.",
         "start": "2027-03-12T00:00:00+01:00",
         "end": "2027-04-01T23:59:59+02:00",
-        "displayDate": "Jusqu’au jeudi 1er avril 2027 à 23h59",
+        "displayDate": "Jusqu’au jeudi 1er avril 2027 à 23h59 (heure de Paris)",
         "certainty": "official",
         "sourceIds": ["calendrier-2027"],
         "milestones": [
@@ -288,7 +294,7 @@
             "id": "confirmation-voeux",
             "title": "Dernier jour pour compléter le dossier et confirmer les vœux",
             "date": "2027-04-01T23:59:59+02:00",
-            "displayDate": "Jeudi 1er avril 2027 à 23h59",
+            "displayDate": "Jeudi 1er avril 2027 à 23h59 (heure de Paris)",
             "certainty": "official",
             "sourceIds": ["calendrier-2027"],
             "importance": "primary"
@@ -365,7 +371,7 @@
         "end": "2027-09-09T23:59:59+02:00",
         "displayDate": "Du jeudi 10 juin au jeudi 9 septembre 2027",
         "certainty": "official",
-        "sourceIds": ["calendrier-2027"],
+        "sourceIds": ["calendrier-2027", "phase-complementaire-2027"],
         "milestones": [
           {
             "id": "debut-complementaire",
@@ -374,6 +380,15 @@
             "displayDate": "Jeudi 10 juin 2027",
             "certainty": "official",
             "sourceIds": ["calendrier-2027"],
+            "importance": "primary"
+          },
+          {
+            "id": "fin-voeux-complementaire",
+            "title": "Dernier jour pour formuler des vœux en phase complémentaire",
+            "date": "2027-09-07T23:59:59+02:00",
+            "displayDate": "Mardi 7 septembre 2027 à 23h59 (heure de Paris)",
+            "certainty": "official",
+            "sourceIds": ["phase-complementaire-2027"],
             "importance": "primary"
           },
           {

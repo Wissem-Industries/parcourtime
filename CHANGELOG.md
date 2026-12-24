@@ -4,14 +4,24 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
-## [1.3.1] - 2026-12-24
+## [1.4.0] - 2026-12-24
 
 ### Security
 
 - A request body over 64 KB is refused before it is read. The server used to keep any body in memory, up to 128 MB each.
 
+### Added
+
+- The 2027 calendar has the last day to add wishes in the additional phase, 7 September, which the official calendar leaves out and the official questions and answers give.
+- A closing hour is also given on the clock of a visitor who does not live on Paris time: 23:59 in Paris is 18:59 in Guadeloupe.
+- When two phases are open, as in June and July, both are named.
+- The address of the calendar can be copied, for the devices where nothing opens the subscription link.
+- When the script cannot run, the page says so and gives the day of the phase it shows.
+
 ### Changed
 
+- The next deadline and its countdown are on the first screen, on a phone as on a laptop. On a phone of 390 pixels, the countdown was 1,500 pixels down the page.
+- On paper, the calendar takes two pages instead of four, without the buttons, and no phase is cut in two.
 - The page loads two font files instead of three, 115 kB in all instead of 174 kB. The same font was served twice, by the site and by the DSFR.
 - The text no longer moves when the fonts arrive: the font shown before them has the same width.
 - A new version only receives visitors once it answers, and one that cannot start leaves the previous one in place: the image now carries a health check. A server silent for more than five minutes is restarted.
@@ -20,6 +30,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- An unknown address showed a blank page. It now says so, in French, with a way back to the calendar.
+- An hour is always given as the hour of Paris, on the page and in the calendar export.
+- A campaign that is over is said to be over, instead of « out of calendar or not confirmed yet ».
+- « 1 jour » and « 0 heure » are written in the singular, and « 1er avril » the French way.
+- Links that open a new window say so in their title.
 - Headings use the real bold of the font, not the regular one thickened by the browser.
 - The notice at the top of the page has its place in the outline that screen readers offer.
 

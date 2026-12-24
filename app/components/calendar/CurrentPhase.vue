@@ -20,8 +20,11 @@ defineProps<{
     <p class="fr-text--lg" data-pt="phaseDescription">
       {{ view.phaseDescription }}
     </p>
-    <p class="fr-text--sm fr-mb-3w" :hidden="!view.phaseDates">
+    <p class="fr-text--sm fr-mb-1w" :hidden="!view.phaseDates">
       <strong>Dates :</strong> <span data-pt="phaseDates">{{ view.phaseDates }}</span>
+    </p>
+    <p class="fr-text--sm fr-mb-1w" :hidden="!view.alsoOpen">
+      <strong>Ouverte en même temps :</strong> <span data-pt="alsoOpen">{{ view.alsoOpen }}</span>
     </p>
 
     <div v-if="view.progress !== null" class="pt-progress-card fr-mt-4w">

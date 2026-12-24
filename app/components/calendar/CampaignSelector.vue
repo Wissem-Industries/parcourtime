@@ -8,11 +8,8 @@ defineProps<{
 </script>
 
 <template>
-  <div class="fr-select-group">
-    <label class="fr-label" for="campaign-select">
-      Campagne Parcoursup
-      <span class="fr-hint-text">Les dates sont versionnées par année.</span>
-    </label>
+  <div class="fr-select-group pt-campaign">
+    <label class="fr-label" for="campaign-select">Campagne Parcoursup</label>
     <select
         id="campaign-select"
         class="fr-select"
@@ -24,7 +21,7 @@ defineProps<{
           :value="campaign.id"
           :selected="campaign.id === selected"
       >
-        {{ campaign.label }}
+        {{ campaign.id }}
       </option>
     </select>
   </div>

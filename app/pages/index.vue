@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { campaigns, defaultCampaignId, getCampaignById } from '~/data/parcoursup/campaigns'
 import type { Campaign } from '~/types/parcoursup'
-import { hasUnconfirmedDates } from '~/utils/calendar'
-import { icsPath } from '~/utils/ics'
+import { formatDate, hasUnconfirmedDates } from '~/utils/calendar'
 import { buildStructuredData, pageDescription, pageTitle, SITE_URL } from '~/utils/seo'
 import { campaignView } from '~/utils/view'
 
@@ -67,19 +66,21 @@ useHead({
     <main id="content">
       <section class="pt-hero">
         <div class="fr-container">
-          <div class="pt-toolbar fr-mb-4w">
+          <div class="pt-toolbar fr-mb-3w">
             <div>
-              <h1 class="fr-display--xs fr-mb-1w">
-                Le calendrier Parcoursup, lisible au premier coup d’œil
-              </h1>
-              <p class="fr-text--lg fr-mb-0">
-                ParcourTime suit les phases de la campagne, affiche la phase en
-                cours et met en avant la prochaine échéance importante.
+              <h1 class="fr-mb-1v">Le calendrier Parcoursup, lisible au premier coup d’œil</h1>
+              <p class="fr-mb-0">
+                La phase en cours, la prochaine échéance et le temps qu’il reste.
               </p>
             </div>
 
             <CampaignSelector :campaigns="allCampaigns" :selected="defaultCampaign.id"/>
           </div>
+
+          <p class="pt-outdated" data-pt-outdated>
+            Cette page n’a pas pu se mettre à jour : la phase affichée est celle du
+            {{ formatDate(now) }}. Les dates du calendrier, elles, restent justes.
+          </p>
 
           <div
               v-for="{ campaign, view, shown } in views"
@@ -120,32 +121,13 @@ useHead({
               </p>
             </div>
             <div class="fr-col-12 fr-col-md-4">
-              <ul
+              <AgendaActions
                   v-for="{ campaign, shown } in views"
+                  :id="campaign.id"
                   :key="campaign.id"
-                  class="fr-btns-group fr-btns-group--sm pt-agenda-actions"
                   :data-campaign="campaign.id"
                   :hidden="!shown"
-              >
-                <li>
-                  <a
-                      class="fr-btn fr-btn--secondary"
-                      :href="`webcal://parcourtime.wissem.pro${icsPath(campaign.id)}`"
-                      title="S’abonner au calendrier Parcoursup dans mon agenda"
-                  >
-                    S’abonner dans mon agenda
-                  </a>
-                </li>
-                <li>
-                  <a
-                      class="fr-btn fr-btn--tertiary"
-                      :href="icsPath(campaign.id)"
-                      :download="`parcoursup-${campaign.id}.ics`"
-                  >
-                    Télécharger les échéances (.ics)
-                  </a>
-                </li>
-              </ul>
+              />
             </div>
           </div>
 
@@ -201,6 +183,7 @@ useHead({
                     <a
                         class="fr-link"
                         :href="source.url"
+                        :title="`${source.title} - nouvelle fenêtre`"
                         target="_blank"
                         rel="noopener noreferrer"
                     >

@@ -4,8 +4,9 @@ import { campaigns, defaultCampaignId, getCampaignById } from '~/data/parcoursup
 import { statusBadge } from '~/utils/badges'
 import { getPhaseStatus } from '~/utils/calendar'
 import { pageDescription, pageTitle } from '~/utils/seo'
-import { campaignView, cardState } from '~/utils/view'
+import { campaignView, cardState, localMoment, type Unit, unitLabel } from '~/utils/view'
 
+const { timeZone } = Intl.DateTimeFormat().resolvedOptions()
 const select = document.querySelector<HTMLSelectElement>('#campaign-select')
 let selectedId: string = defaultCampaignId
 
@@ -33,7 +34,7 @@ const refresh = () => {
   const campaign = getCampaignById(selectedId)
   if (!campaign) return
   const now = new Date()
-  const view = campaignView(campaign, now)
+  const view = campaignView(campaign, now, timeZone)
 
   for (const name of [
     'phaseTitle',
@@ -44,17 +45,24 @@ const refresh = () => {
   ] as const) {
     each(name, (element) => write(element, view[name] ?? ''))
   }
-  each('phaseDates', (element) => {
-    write(element, view.phaseDates ?? '')
-    if (element.parentElement) element.parentElement.hidden = !view.phaseDates
+  for (const name of ['phaseDates', 'alsoOpen'] as const) {
+    each(name, (element) => {
+      write(element, view[name] ?? '')
+      if (element.parentElement) element.parentElement.hidden = !view[name]
+    })
+  }
+  each('deadlineLocal', (element) => {
+    write(element, view.deadlineLocal ?? '')
+    element.hidden = !view.deadlineLocal
   })
   each('countdown', (element) => {
     element.hidden = !view.countdownLabel
     if (view.countdownLabel) element.ariaLabel = view.countdownLabel
   })
   if (view.remaining) {
-    for (const [unit, value] of Object.entries(view.remaining)) {
+    for (const [unit, value] of Object.entries(view.remaining) as [Unit, number][]) {
       each(unit, (element) => write(element, String(value)))
+      each(`${unit}Label`, (element) => write(element, unitLabel(unit, value)))
     }
   }
   each('progress', (element) => {
@@ -109,8 +117,39 @@ select?.addEventListener('change', () => {
 })
 addEventListener('popstate', () => show(requested()))
 
+// The hours of the calendar are those of Paris: a visitor elsewhere also reads them on their clock.
+for (const element of document.querySelectorAll<HTMLElement>('[data-pt-moment]')) {
+  const local = localMoment(new Date(element.dataset.ptMoment ?? ''), timeZone)
+  element.hidden = !local
+  element.textContent = local && `· chez vous : ${local}`
+}
+
+// These buttons only work with this script, so the page leaves them hidden.
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-pt-copy]')) {
+  button.hidden = false
+  button.addEventListener('click', async () => {
+    const { ptCopy = '' } = button.dataset
+    const copied = await navigator.clipboard.writeText(ptCopy).then(
+      () => true,
+      () => false,
+    )
+    const status = button.nextElementSibling
+    if (status) {
+      write(
+        status,
+        copied ? 'Adresse copiée.' : 'Le navigateur refuse la copie : sélectionnez l’adresse.',
+      )
+    }
+  })
+}
+
 // The bar starts from zero: the first frame shows it empty, then it fills.
-requestAnimationFrame(() => requestAnimationFrame(() => show(requested())))
+requestAnimationFrame(() =>
+  requestAnimationFrame(() => {
+    show(requested())
+    document.querySelector('[data-pt-outdated]')?.remove()
+  }),
+)
 setInterval(refresh, 1000)
 
 // Visits go through this origin (server/middleware/plausible-proxy.ts).

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { campaignView } from '~/utils/view'
+import { type campaignView, type Unit, unitLabel } from '~/utils/view'
 
 defineProps<{
   id: string
@@ -7,12 +7,7 @@ defineProps<{
 }>()
 
 // The page is rendered at build time: the light script fills the values.
-const units = [
-  { key: 'days', label: 'jours' },
-  { key: 'hours', label: 'heures' },
-  { key: 'minutes', label: 'minutes' },
-  { key: 'seconds', label: 'secondes' },
-] as const
+const units: Unit[] = ['days', 'hours', 'minutes', 'seconds']
 </script>
 
 <template>
@@ -25,6 +20,9 @@ const units = [
     <p class="fr-text--sm fr-mb-0" data-pt="deadlineDetail">
       {{ view.deadlineDetail }}
     </p>
+    <p class="fr-text--sm fr-mt-1v fr-mb-0" data-pt="deadlineLocal" :hidden="!view.deadlineLocal">
+      {{ view.deadlineLocal }}
+    </p>
 
     <div
         class="pt-countdown fr-mt-3w"
@@ -33,9 +31,9 @@ const units = [
         :hidden="!view.countdownLabel"
         data-pt="countdown"
     >
-      <div v-for="unit in units" :key="unit.key" class="pt-countdown__item">
-        <span class="pt-countdown__value" :data-pt="unit.key">–</span>
-        <span class="pt-countdown__label">{{ unit.label }}</span>
+      <div v-for="unit in units" :key="unit" class="pt-countdown__item">
+        <span class="pt-countdown__value" :data-pt="unit">–</span>
+        <span class="pt-countdown__label" :data-pt="`${unit}Label`">{{ unitLabel(unit, 2) }}</span>
       </div>
     </div>
   </section>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ParcoursupPhase, Source } from '~/types/parcoursup'
-import { formatPhaseRange, getPhaseStatus } from '~/utils/calendar'
+import { formatPhaseRange, getPhaseStatus, statesHour } from '~/utils/calendar'
 import { cardState } from '~/utils/view'
 
 const props = defineProps<{
@@ -41,6 +41,11 @@ const status = computed(() => getPhaseStatus(props.phase, props.now))
               <span v-if="milestone.displayDate"
               >· {{ milestone.displayDate }}</span
               >
+              <span
+                  v-if="statesHour(milestone.displayDate)"
+                  :data-pt-moment="milestone.date"
+                  hidden
+              />
               <span v-if="milestone.shortDescription">
                 · {{ milestone.shortDescription }}
               </span>
@@ -52,7 +57,12 @@ const status = computed(() => getPhaseStatus(props.phase, props.now))
           Source :
           <template v-for="(source, index) in sources" :key="source.id">
             <template v-if="index">, </template>
-            <a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>
+            <a
+                :href="source.url"
+                :title="`${source.title} - nouvelle fenêtre`"
+                target="_blank"
+                rel="noopener noreferrer"
+            >{{ source.title }}</a>
           </template>
         </p>
       </div>

@@ -37,6 +37,7 @@ defineProps<{
             <a
                 class="fr-footer__bottom-link"
                 href="https://www.parcoursup.gouv.fr/"
+                title="Parcoursup - nouvelle fenêtre"
                 target="_blank"
                 rel="noopener noreferrer"
             >
@@ -47,6 +48,7 @@ defineProps<{
             <a
                 class="fr-footer__bottom-link"
                 href="https://www.parcoursup.gouv.fr/calendrier"
+                title="Calendrier officiel - nouvelle fenêtre"
                 target="_blank"
                 rel="noopener noreferrer"
             >
@@ -57,6 +59,7 @@ defineProps<{
             <a
                 class="fr-footer__bottom-link pt-footer-signature"
                 href="https://www.wissem.pro/"
+                title="Wissem’s Industries - nouvelle fenêtre"
                 target="_blank"
                 rel="noopener noreferrer"
             >

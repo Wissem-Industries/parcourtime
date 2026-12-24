@@ -1,3 +1,8 @@
+<script setup lang="ts">
+// The error page has no such section: from there, the link goes back to the calendar.
+const about = useError().value ? '/#about' : '#about'
+</script>
+
 <template>
   <header role="banner" class="fr-header">
     <div class="fr-header__body">
@@ -21,6 +26,7 @@
                   <a
                       class="fr-btn fr-btn--tertiary-no-outline"
                       href="https://www.parcoursup.gouv.fr/"
+                      title="Parcoursup officiel - nouvelle fenêtre"
                       target="_blank"
                       rel="noopener noreferrer"
                   >
@@ -28,7 +34,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="fr-btn fr-btn--tertiary-no-outline" href="#about">
+                  <a class="fr-btn fr-btn--tertiary-no-outline" :href="about">
                     À propos
                   </a>
                 </li>

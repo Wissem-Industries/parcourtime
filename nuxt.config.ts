@@ -52,9 +52,9 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    // Served without Vue: modules/light.ts builds the small script of the page.
-    '/': { noScripts: true },
     '/**': {
+      // Served without Vue, the error page included: modules/light.ts builds the small script.
+      noScripts: true,
       headers: {
         'content-security-policy': [
           "default-src 'self'",

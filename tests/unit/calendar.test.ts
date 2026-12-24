@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { campaigns, defaultCampaignId } from '../../app/data/parcoursup/campaigns'
 import {
   getCampaignProgress,
-  getCurrentPhase,
+  getCurrentPhases,
   getNextDeadline,
   getPhaseStatus,
   hasUnconfirmedDates,
   parseDate,
   sortPhases,
+  statesHour,
 } from '../../app/utils/calendar'
 import { buildCampaignIcs } from '../../app/utils/ics'
 
@@ -27,9 +28,7 @@ describe('calendar utilities', () => {
 
   it('detects the active phase from an injected date', () => {
     const now = new Date('2026-05-22T12:00:00+02:00')
-    const currentPhase = getCurrentPhase(campaign2026, now)
-
-    expect(currentPhase?.id).toBe('examen')
+    expect(getCurrentPhases(campaign2026, now).map((phase) => phase.id)).toEqual(['examen'])
   })
 
   it('returns the next official deadline', () => {
@@ -46,12 +45,19 @@ describe('calendar utilities', () => {
 
     expect(hasUnconfirmedDates(campaign2027)).toBe(false)
     expect(getPhaseStatus(phase, now)).toBe('upcoming')
-    expect(getCurrentPhase(campaign2027, now)).toBeNull()
+    expect(getCurrentPhases(campaign2027, now)).toEqual([])
     expect(getNextDeadline(campaign2027, now)).toMatchObject({
       id: 'information-start',
       title: 'Début de la campagne',
     })
     expect(getCampaignProgress(campaign2027, now)).toBeGreaterThan(0)
+  })
+
+  it('gives the last day to add wishes in the additional phase', () => {
+    const deadline = getNextDeadline(campaign2027, new Date('2027-08-01T12:00:00+02:00'))
+
+    expect(deadline?.id).toBe('fin-voeux-complementaire')
+    expect(deadline?.date.toISOString()).toBe('2027-09-07T21:59:59.000Z')
   })
 
   it('points to the closing of the wishes in February 2027', () => {
@@ -69,6 +75,10 @@ describe('calendar utilities', () => {
         const end = parseDate(phase.end)
         if (phase.certainty !== 'to_confirm') expect(start && end && start < end).toBe(true)
         for (const id of phase.sourceIds) expect(sourceIds.has(id)).toBe(true)
+        // An hour without its time zone misleads whoever does not live in mainland France.
+        for (const { displayDate } of [phase, ...(phase.milestones ?? [])]) {
+          expect(/\d+ ?h/.test(displayDate ?? '')).toBe(statesHour(displayDate))
+        }
         for (const milestone of phase.milestones ?? []) {
           for (const id of milestone.sourceIds) expect(sourceIds.has(id)).toBe(true)
           if (milestone.certainty === 'official')
