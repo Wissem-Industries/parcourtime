@@ -16,7 +16,7 @@ steps:
 
   # A pull request only builds the image when the image itself changes.
   - name: container-dry-run
-    image: woodpeckerci/plugin-kaniko:2.3.4
+    image: woodpeckerci/plugin-kaniko:2.3.5
     settings:
       dry-run: true
       repo: wissem-industries/parcourtime
@@ -33,7 +33,7 @@ steps:
 
   # The release tag renames this image: what is published is what was tested here.
   - name: publish-commit-image
-    image: woodpeckerci/plugin-kaniko:2.3.4
+    image: woodpeckerci/plugin-kaniko:2.3.5
     settings:
       registry: ghcr.io
       repo: wissem-industries/parcourtime
