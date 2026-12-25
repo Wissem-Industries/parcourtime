@@ -4,10 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-25
+
 ### Changed
 
-- The site can be served by Cloudflare: the pages of the tested version are kept as files with their headers, compared with the server, and opened in a browser before each release. Visitors still reach the server until the domain moves.
-- A visit event over 4 KB is refused there, instead of 64 KB on the server.
+- Cloudflare serves the site, which stays online when the server is down: the pages of the tested version are kept as files with their headers, compared with the server, and opened in a browser before each release. The image is still published, to be able to go back.
+- A visit event over 4 KB is refused, instead of 64 KB on the server.
 
 ## [1.4.0] - 2026-12-24
 
