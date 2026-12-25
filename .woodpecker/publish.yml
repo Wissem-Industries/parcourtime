@@ -38,12 +38,27 @@ steps:
     depends_on:
       - promote-image
 
+  # The version sent by main for this commit becomes the one Cloudflare serves.
+  - name: publish-cloudflare
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    environment:
+      CLOUDFLARE_API_TOKEN:
+        from_secret: wsm_cloudflare_token
+      CLOUDFLARE_ACCOUNT_ID:
+        from_secret: wsm_cloudflare_account_id
+    commands:
+      - npm install --global bun@1.5.0
+      - (cd cloudflare && bun install --frozen-lockfile)
+      - bun cloudflare/deliver.mjs publish
+    depends_on:
+      - deploy-production
+
   - name: verify-production
     image: oven/bun:alpine
     commands:
       - bun .woodpecker/verify-production.mjs https://parcourtime.wissem.pro/health
     depends_on:
-      - deploy-production
+      - publish-cloudflare
 
   - name: create-release
     image: oven/bun:alpine
@@ -79,6 +94,7 @@ steps:
       - deployment-start
       - promote-image
       - deploy-production
+      - publish-cloudflare
       - verify-production
       - create-release
       - deployment-success

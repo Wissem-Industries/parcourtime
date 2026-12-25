@@ -1,7 +1,9 @@
 version: 2
 updates:
   - package-ecosystem: bun
-    directory: /
+    directories:
+      - /
+      - /cloudflare
     schedule:
       interval: cron
       cronjob: 10 7 7 * *

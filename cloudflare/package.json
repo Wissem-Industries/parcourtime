@@ -1,0 +1,8 @@
+{
+  "name": "@wissem-industries/parcourtime-cloudflare",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "wrangler": "4.174.0"
+  }
+}

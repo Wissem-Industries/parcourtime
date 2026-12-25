@@ -17,6 +17,7 @@ ParcourTime est un calendrier indépendant pour suivre les phases et échéances
 - Quand le script ne prend pas la main, l’avis `data-pt-outdated` paraît au bout de cinq secondes et donne le jour de l’état affiché.
 - L’interface vise une utilisation mobile, au clavier et en français. Préserver les liens partageables, le choix de campagne et la navigation chronologique.
 - Versions : SemVer, CHANGELOG tenu à chaque PR (section `Unreleased`), montée par `bun run release <x.y.z>`. Woodpecker valide push et PR ; le tag `vX.Y.Z` publie l’image GHCR et déclenche le webhook Dokploy.
+- Cloudflare : `cloudflare/build.mjs` démarre la version compilée, demande chaque page et l’écrit en fichier avec ses en-têtes (`_headers`) ; `cloudflare/compare.mjs` refuse toute différence avec le serveur, et `WSM_TARGET=cloudflare bun run test:e2e` rejoue les essais sur le simulateur (d’abord `bun install` dans `cloudflare/`). Une page, une redirection ou une réponse du serveur nouvelle se déclare dans `cloudflare/sites.mjs` ou s’écrit dans `cloudflare/worker.ts`. `main` envoie une version à Cloudflare sans la publier ; le tag publie cette version (`cloudflare/deliver.mjs`). Le simulateur ne tourne pas sous Alpine : ces étapes ont une image Ubuntu.
 - L’image est construite une seule fois, sur `main`, sous `sha-<commit>`. Le tag ne recompile rien : `promote-image.mjs` donne à cette image la version et `latest`, puis la pipeline attend que `/health` annonce cette version. Ne taguer qu’une fois la pipeline de `main` terminée.
 
 ## Stack et commandes

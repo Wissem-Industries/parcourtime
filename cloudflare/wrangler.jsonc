@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wsm-parcourtime",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "../.output/cloudflare/parcourtime",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash"
+  },
+  "vars": { "WSM_ANALYTICS_HOST": "https://analytics.wissem.pro" },
+  // Every version sent by main has its own address, to try it before it is published.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Errors only: the log of each request would keep the addresses of the visitors.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

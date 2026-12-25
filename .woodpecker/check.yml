@@ -17,6 +17,19 @@ steps:
       - cp -R .output .ci-image-context/.output
       - bun .woodpecker/prepare-dockerfile.mjs .woodpecker/Dockerfile.runtime .ci-image-context/Dockerfile
 
+  # The same pages as files for Cloudflare, compared with the server, then opened in a browser.
+  # The simulator does not run on Alpine.
+  - name: cloudflare
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    commands:
+      - npm install --global bun@1.5.0
+      - (cd cloudflare && bun install --frozen-lockfile)
+      - bun cloudflare/build.mjs
+      - bun cloudflare/compare.mjs
+      - WSM_TARGET=cloudflare bun run test:e2e
+    depends_on:
+      - check
+
   # A pull request only builds the image when the image itself changes.
   - name: container-dry-run
     image: woodpeckerci/plugin-kaniko:2.3.5
@@ -49,6 +62,24 @@ steps:
         - sha-${CI_COMMIT_SHA}
     depends_on:
       - check
+      - cloudflare
+    when:
+      - event: push
+        branch: main
+
+  # Sent, not published: the release tag opens this version (publish.yml).
+  - name: send-cloudflare-version
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
+    environment:
+      CLOUDFLARE_API_TOKEN:
+        from_secret: wsm_cloudflare_token
+      CLOUDFLARE_ACCOUNT_ID:
+        from_secret: wsm_cloudflare_account_id
+    commands:
+      - npm install --global bun@1.5.0
+      - bun cloudflare/deliver.mjs send
+    depends_on:
+      - publish-commit-image
     when:
       - event: push
         branch: main

@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The site can be served by Cloudflare: the pages of the tested version are kept as files with their headers, compared with the server, and opened in a browser before each release. Visitors still reach the server until the domain moves.
+- A visit event over 4 KB is refused there, instead of 64 KB on the server.
+
 ## [1.4.0] - 2026-12-24
 
 ### Security
